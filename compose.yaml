@@ -1,0 +1,18 @@
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:stable
+    container_name: main-street-media-status
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+    environment:
+      GATUS_CONFIG_PATH: /config
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
