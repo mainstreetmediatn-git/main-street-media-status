@@ -1,0 +1,13 @@
+# Copy this file, rename it for the project, then replace the placeholder values.
+# Gatus merges all YAML files under /config because GATUS_CONFIG_PATH points to the directory.
+
+endpoints:
+  - name: example-service
+    group: examples
+    url: https://example.com
+    interval: 1m
+    client:
+      timeout: 10s
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 2000"
