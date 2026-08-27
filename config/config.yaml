@@ -1,0 +1,11 @@
+metrics: true
+concurrency: 10
+
+storage:
+  type: sqlite
+  path: /data/gatus.db
+  caching: true
+  maximum-number-of-results: 500
+  maximum-number-of-events: 100
+
+endpoints: []
